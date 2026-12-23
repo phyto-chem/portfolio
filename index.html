@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="이가영 R&BD & Product Development PM 포트폴리오">
+<title>이가영 | R&BD Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green:#245C4B;
+  --green-dark:#194637;
+  --ink:#111827;
+  --muted:#667085;
+  --line:#E7EBE9;
+  --soft:#F8F9FA;
+  --white:#FFFFFF;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth;scroll-padding-top:90px}
+body {
+  margin:0;background:var(--white);color:var(--ink);
+  font-family:'Noto Sans KR',sans-serif;
+  line-height:1.75;letter-spacing:-.035em;
+}
+a {text-decoration:none;color:inherit}
+button {font:inherit;cursor:pointer}
+.container {width:min(1120px,calc(100% - 48px));margin:auto}
+
+/* Navigation */
+header {
+  position:sticky;top:0;z-index:100;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav {
+  height:74px;display:flex;align-items:center;
+  justify-content:space-between;gap:24px;
+}
+.logo {font-size:18px;font-weight:800;letter-spacing:-.06em}
+.logo span {color:var(--green)}
+.nav-right {display:flex;align-items:center;gap:27px}
+.nav-links {display:flex;gap:25px;font-size:13px;color:#59645F}
+.nav-links a:hover {color:var(--green)}
+.btn {
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:12px 22px;border-radius:5px;
+  background:var(--green);color:white;
+  font-size:13px;font-weight:700;border:1px solid var(--green);
+  transition:.2s;
+}
+.btn:hover {background:var(--green-dark);transform:translateY(-2px)}
+.btn-outline {background:white;color:var(--green)}
+.btn-outline:hover {background:#F2F7F4;color:var(--green-dark)}
+
+/* Hero */
+.hero {padding:112px 0 78px}
+.eyebrow {
+  font-size:11px;font-weight:800;letter-spacing:.16em;
+  color:var(--green);
+}
+h1 {
+  font-size:clamp(45px,7vw,76px);
+  line-height:1.17;letter-spacing:-.085em;
+  margin:24px 0 18px;font-weight:800;
+}
+h1 span {color:var(--green)}
+.role {font-size:18px;font-weight:700;margin:0 0 14px}
+.hero-desc {
+  max-width:720px;color:var(--muted);
+  font-size:15px;line-height:2;
+}
+.hero-actions {display:flex;gap:12px;margin-top:29px;flex-wrap:wrap}
+.metrics {
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:13px;margin-top:65px;
+}
+.metric {
+  padding:23px 21px;border:1px solid var(--line);
+  border-radius:8px;background:white;
+}
+.metric strong {
+  display:block;font-size:32px;line-height:1.3;
+  letter-spacing:-.06em;color:var(--green);
+}
+.metric span {font-size:12px;color:var(--muted);display:block;margin-top:8px}
+
+/* Common sections */
+section {padding:88px 0;border-top:1px solid var(--line)}
+.section-heading {
+  display:flex;gap:50px;margin-bottom:40px;
+}
+.section-label {
+  min-width:175px;color:var(--green);
+  font-size:12px;font-weight:800;letter-spacing:.12em;
+}
+.section-heading h2 {
+  font-size:clamp(27px,4vw,38px);
+  line-height:1.4;letter-spacing:-.065em;
+  margin:0;
+}
+.section-heading p {font-size:14px;color:var(--muted);margin:10px 0 0}
+
+/* Problem cards */
+.problem-grid {
+  display:grid;grid-template-columns:repeat(2,1fr);gap:14px;
+}
+.problem-card {
+  padding:27px;border:1px solid var(--line);
+  border-radius:8px;transition:.2s;
+}
+.problem-card:hover {
+  border-color:#B8CEC3;transform:translateY(-3px);
+}
+.number {font-size:12px;font-weight:800;color:var(--green)}
+.problem-card h3 {font-size:18px;margin:12px 0 8px}
+.problem-card p {font-size:13px;color:var(--muted);margin:0;line-height:1.9}
+.problem-card:last-child {grid-column:1/-1}
+
+/* Achievement cards */
+.achievement-grid {
+  display:grid;grid-template-columns:repeat(2,1fr);gap:16px;
+}
+.achievement {
+  border:1px solid var(--line);border-radius:9px;
+  padding:27px;background:white;
+}
+.tag {
+  display:inline-block;padding:5px 10px;
+  background:#EEF5F1;color:var(--green);
+  font-size:10px;font-weight:800;letter-spacing:.07em;
+  border-radius:3px;
+}
+.achievement h3 {font-size:19px;line-height:1.5;margin:16px 0 10px}
+.achievement .result {
+  font-size:25px;font-weight:800;color:var(--green);
+  letter-spacing:-.055em;margin:13px 0;
+}
+.achievement p {font-size:13px;color:var(--muted);margin:0;line-height:1.9}
+.achievement ul {
+  padding-left:17px;margin:14px 0 0;
+  color:#59645F;font-size:12px;
+}
+.achievement li {margin:5px 0}
+
+/* Insight accordion */
+.insight-list {border-top:1px solid var(--line)}
+details {border-bottom:1px solid var(--line)}
+summary {
+  cursor:pointer;list-style:none;padding:23px 5px;
+  display:flex;align-items:center;justify-content:space-between;gap:20px;
+}
+summary::-webkit-details-marker {display:none}
+.summary-title {font-size:16px;font-weight:700}
+.summary-sub {font-size:11px;color:var(--green);display:block;margin-bottom:5px}
+.plus {font-size:23px;color:var(--green);transition:.2s}
+details[open] .plus {transform:rotate(45deg)}
+.insight-content {
+  padding:0 30px 25px 5px;
+  font-size:13px;color:var(--muted);line-height:2;
+  max-width:800px;
+}
+
+/* Contact */
+.contact {background:var(--soft)}
+.contact-inner {
+  display:grid;grid-template-columns:1.2fr .8fr;
+  gap:50px;align-items:center;
+}
+.contact h2 {font-size:clamp(30px,4vw,43px);line-height:1.4;letter-spacing:-.07em;margin:15px 0}
+.contact-desc {font-size:14px;color:var(--muted);max-width:560px}
+.contact-card {
+  background:white;border:1px solid var(--line);
+  border-radius:9px;padding:26px;
+}
+.contact-row {
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 0;border-bottom:1px solid var(--line);gap:10px;
+}
+.contact-row:last-of-type {border-bottom:0}
+.contact-row strong {font-size:12px;color:var(--muted)}
+.contact-row span,.contact-row a {font-size:13px;font-weight:600}
+.copy-btn {
+  border:1px solid var(--line);background:white;
+  padding:6px 10px;border-radius:4px;font-size:11px;color:var(--green);
+}
+.copy-btn:hover {background:#EEF5F1}
+.contact-card .btn {width:100%;margin-top:17px}
+footer {padding:27px 0;color:#89938E;font-size:11px}
+.footer-inner {display:flex;justify-content:space-between;gap:15px}
+
+/* Mobile */
+@media(max-width:760px) {
+  .container {width:calc(100% - 36px)}
+  .nav {height:65px}
+  .nav-links {gap:12px;font-size:11px}
+  .nav-links a:nth-child(3) {display:none}
+  .nav-right>.btn {display:none}
+  .hero {padding:75px 0 55px}
+  .metrics {grid-template-columns:repeat(2,1fr);margin-top:43px}
+  .metric {padding:19px}
+  .metric strong {font-size:27px}
+  section {padding:65px 0}
+  .section-heading {display:block;margin-bottom:28px}
+  .section-label {display:block;margin-bottom:12px}
+  .problem-grid,.achievement-grid {grid-template-columns:1fr}
+  .problem-card:last-child {grid-column:auto}
+  .contact-inner {grid-template-columns:1fr;gap:25px}
+  .footer-inner {flex-direction:column}
+}
+@media(max-width:390px) {
+  .nav-links {gap:9px}
+  .nav-links a {font-size:10px}
+  h1 {font-size:43px}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="container nav">
+    <a class="logo" href="#home">이가영 <span>/ R&BD</span></a>
+    <div class="nav-right">
+      <nav class="nav-links">
+        <a href="#problems">문제해결</a>
+        <a href="#achievements">주요성과</a>
+        <a href="#insights">인사이트</a>
+        <a href="#contact">연락하기</a>
+      </nav>
+      <a class="btn" href="#contact">커피챗 신청 ↗</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- HERO -->
+<div class="container hero" id="home">
+  <div class="eyebrow">R&BD · PRODUCT DEVELOPMENT · COMMERCIALIZATION</div>
+  <h1>연구성과,<br><span>제품이 되다.</span></h1>
+  <p class="role">이가영 | R&BD & Product Development PM</p>
+  <p class="hero-desc">
+    천연물·바이오 소재의 발굴부터 원료 표준화, 기능성 검증,
+    인허가와 제조·사업화까지. 연구개발의 각 단계를 연결해
+    기술적 가능성을 실제 제품과 산업적 가치로 구체화합니다.
+  </p>
+  <div class="hero-actions">
+    <a class="btn" href="#contact">커피챗 신청하기 ↗</a>
+    <a class="btn btn-outline" href="#achievements">주요 성과 보기</a>
+  </div>
+
+  <div class="metrics">
+    <div class="metric">
+      <strong>22건</strong>
+      <span>정부 R&D 과제 수행</span>
+    </div>
+    <div class="metric">
+      <strong>128종</strong>
+      <span>천연물 화합물 구조 동정</span>
+    </div>
+    <div class="metric">
+      <strong>64억 원</strong>
+      <span>천연물 물질은행 구축사업 규모</span>
+    </div>
+    <div class="metric">
+      <strong>2024</strong>
+      <span>홍삼 혈압 기능성 인정</span>
+    </div>
+  </div>
+</div>
+
+<!-- 01 PROBLEMS -->
+<section id="problems">
+<div class="container">
+  <div class="section-heading">
+    <div class="section-label">01 / WHAT I SOLVE</div>
+    <div>
+      <h2>연구개발 현장의 문제를<br>실행 가능한 해법으로 연결합니다.</h2>
+      <p>개발 단계마다 필요한 기술적 판단과 실행 과정을 함께 설계합니다.</p>
+    </div>
+  </div>
+
+  <div class="problem-grid">
+    <article class="problem-card">
+      <div class="number">01</div>
+      <h3>경쟁력 있는 소재 발굴</h3>
+      <p>천연물·바이오 소재의 추출, 분리·정제, 유효성분 탐색과 구조 규명을 통해 원료 개발 가능성을 구체화합니다.</p>
+    </article>
+    <article class="problem-card">
+      <div class="number">02</div>
+      <h3>원료 표준화와 품질 확보</h3>
+      <p>지표성분 설정, 분석법 검증, 품질기준 및 SOP 관리를 통해 원료의 일관성과 제품 적용성을 확보합니다.</p>
+    </article>
+    <article class="problem-card">
+      <div class="number">03</div>
+      <h3>기능성 근거와 인허가 대응</h3>
+      <p>효능평가와 인체적용시험, 외부 전문기관 협업을 연계해 과학적 근거를 확보하고 기능성 심사에 대응합니다.</p>
+    </article>
+    <article class="problem-card">
+      <div class="number">04</div>
+      <h3>연구성과의 제품화</h3>
+      <p>기술이전, OEM 생산, 제조·품질관리 및 제품기획을 연계해 연구성과의 산업적 활용 가능성을 높입니다.</p>
+    </article>
+    <article class="problem-card">
+      <div class="number">05</div>
+      <h3>R&D 사업기획과 운영</h3>
+      <p>정부 R&D 사업 발굴, 계획서 작성, 과제 협약, 예산·일정 및 성과관리를 통해 연구개발 실행 기반을 마련합니다.</p>
+    </article>
+  </div>
+</div>
+</section>
+
+<!-- 02 ACHIEVEMENTS -->
+<section id="achievements">
+<div class="container">
+  <div class="section-heading">
+    <div class="section-label">02 / SELECTED WORK</div>
+    <div>
+      <h2>연구를 성과로 연결한<br>주요 프로젝트</h2>
+      <p>프로젝트의 배경과 실행, 확인 가능한 결과를 중심으로 정리했습니다.</p>
+    </div>
+  </div>
+
+  <div class="achievement-grid">
+    <article class="achievement">
+      <span class="tag">FUNCTIONALITY · APPROVAL</span>
+      <h3>홍삼추출물 혈압 개선 기능성 인정</h3>
+      <div class="result">2024년 최종 승인</div>
+      <p>기존 홍삼 기능성과 차별화된 신규 기능성을 입증하기 위한 과학적 근거와 심사 대응체계를 마련했습니다.</p>
+      <ul>
+        <li>문헌·기초자료 검토 및 기능성 근거자료 확보</li>
+        <li>CRO·임상시험기관 진행 관리</li>
+        <li>기능성 심사자료 작성 및 보완</li>
+      </ul>
+    </article>
+
+    <article class="achievement">
+      <span class="tag">R&D INFRASTRUCTURE</span>
+      <h3>천연물 물질은행 구축</h3>
+      <div class="result">64억 원 · 4년 사업</div>
+      <p>천연물 연구소재 확보와 활용을 위한 연구 인프라 구축사업의 기획 및 예산 수립에 참여했습니다.</p>
+      <ul>
+        <li>사업기획 및 예산 수립 참여</li>
+        <li>약 800종 소재 데이터베이스화</li>
+        <li>128종 화합물 구조 동정</li>
+      </ul>
+    </article>
+
+    <article class="achievement">
+      <span class="tag">TECH TRANSFER · PRODUCT</span>
+      <h3>기능성 소재 기술이전 및 제품화</h3>
+      <div class="result">기술이전 · 제품화 추진</div>
+      <p>천연물 소재의 품질과 제품 적용성을 확보하고 외부 기술을 후속 연구개발로 연결했습니다.</p>
+      <ul>
+        <li>홍삼추출물 Rg3 지표물질 설정 및 원료 표준화</li>
+        <li>기능성 화장품 원료 등록 및 제품화 추진</li>
+        <li>안구건조·근력개선·탈모 관련 기술이전 및 후속 R&D</li>
+      </ul>
+    </article>
+
+    <article class="achievement">
+      <span class="tag">GOVERNMENT R&D</span>
+      <h3>정부 R&D 과제 기획 및 운영</h3>
+      <div class="result">22건 과제 수행</div>
+      <p>연구개발 재원 확보부터 과제 운영과 성과관리까지 전주기 업무를 수행했습니다.</p>
+      <ul>
+        <li>2021~2026년 정부 R&D 과제 총 22건</li>
+        <li>연구책임 18건 및 참여 4건</li>
+        <li>연구계획서, 협약 및 결과보고서 작성</li>
+      </ul>
+    </article>
+
+    <article class="achievement">
+      <span class="tag">R&D OPERATIONS · QUALITY</span>
+      <h3>연구소 운영 및 제조·품질관리</h3>
+      <div class="result">R&D · GMP · HACCP</div>
+      <p>기업 연구소의 연구개발과 제품 생산이 연계될 수 있도록 연구소 운영 및 품질관리 업무를 총괄했습니다.</p>
+      <ul>
+        <li>기업부설연구소 운영 및 연구개발 총괄</li>
+        <li>GMP·HACCP 관련 품질관리와 문서체계 운영</li>
+        <li>정부과제 및 외부 연구기관 협업 관리</li>
+      </ul>
+    </article>
+  </div>
+</div>
+</section>
+
+<!-- 03 INSIGHTS -->
+<section id="insights">
+<div class="container">
+  <div class="section-heading">
+    <div class="section-label">03 / INSIGHTS & NOTES</div>
+    <div>
+      <h2>개발의 다음 단계를 생각합니다.</h2>
+      <p>연구와 사업화 현장에서 축적한 관점을 정리한 전문 노트입니다.</p>
+    </div>
+  </div>
+
+  <div class="insight-list">
+    <details>
+      <summary>
+        <div>
+          <span class="summary-sub">R&D STRATEGY</span>
+          <span class="summary-title">좋은 소재가 반드시 좋은 제품이 되지는 않는 이유</span>
+        </div>
+        <span class="plus">+</span>
+      </summary>
+      <div class="insight-content">
+        소재 발굴은 제품개발의 출발점입니다. 유효성분을 확인하는 것만으로 제품화가 완성되지는 않습니다.
+        기능성 근거, 원료 표준화, 안전성, 제조 적합성 및 인허가 요건이 함께 검토되어야 합니다.
+        개발 초기부터 이러한 요소를 고려하면 후속 단계의 시행착오를 줄이고 연구성과의 활용 가능성을 높일 수 있습니다.
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        <div>
+          <span class="summary-sub">STANDARDIZATION</span>
+          <span class="summary-title">기능성 원료 표준화에서 지표성분이 중요한 이유</span>
+        </div>
+        <span class="plus">+</span>
+      </summary>
+      <div class="insight-content">
+        원료 표준화는 단순히 특정 성분의 함량을 측정하는 작업이 아닙니다.
+        원료의 특성과 기능성 근거를 고려해 적절한 지표성분을 설정하고,
+        분석법의 신뢰성과 재현성을 확보해야 합니다. 이는 원료의 품질 일관성과
+        제품 생산 단계의 관리기준을 마련하는 중요한 과정입니다.
+      </div>
+    </details>
+
+    <details>
+      <summary>
+        <div>
+          <span class="summary-sub">COMMERCIALIZATION</span>
+          <span class="summary-title">연구개발 단계부터 제품화를 준비하는 방법</span>
+        </div>
+        <span class="plus">+</span>
+      </summary>
+      <div class="insight-content">
+        연구개발의 목표는 기술적 성과 확보에 그치지 않습니다.
+        개발 초기부터 적용 시장과 제품 형태, 제조공정, 품질관리 및 인허가 요건을
+        함께 검토해야 합니다. 연구와 사업화 관점을 연결하는 기획이 실제 산업적
+        성과로 이어지는 기반이 됩니다.
+      </div>
+    </details>
+  </div>
+</div>
+</section>
+
+<!-- 04 CONTACT -->
+<section class="contact" id="contact">
+<div class="container contact-inner">
+  <div>
+    <div class="section-label">04 / CONTACT</div>
+    <h2>새로운 가능성을<br>함께 구체화하고 싶습니다.</h2>
+    <p class="contact-desc">
+      천연물·바이오 소재 연구개발, 기능성 원료 표준화,
+      제품개발 및 R&D 사업기획에 관한 협업과 대화를 환영합니다.
+    </p>
+    <div style="margin-top:25px">
+      <a class="btn" href="#" target="_blank" rel="noopener">커피챗 신청하기 ↗</a>
+    </div>
+  </div>
+
+  <div class="contact-card">
+    <div class="contact-row">
+      <strong>EMAIL</strong>
+      <span id="email">YOUR_EMAIL@example.com</span>
+      <button class="copy-btn" onclick="copyEmail()">복사</button>
+    </div>
+    <div class="contact-row">
+      <strong>LINKEDIN</strong>
+      <a href="#" target="_blank" rel="noopener">프로필 연결 ↗</a>
+    </div>
+    <div class="contact-row">
+      <strong>COFFEE CHAT</strong>
+      <a href="#" target="_blank" rel="noopener">신청 폼 ↗</a>
+    </div>
+    <a class="btn" href="#" target="_blank" rel="noopener">커피챗 신청하기</a>
+  </div>
+</div>
+</section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span>© 2026 이가영. R&BD & Product Development Portfolio.</span>
+    <span>Research · Development · Commercialization</span>
+  </div>
+</footer>
+
+<script>
+function copyEmail() {
+  const email = document.getElementById('email').textContent.trim();
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(email).then(() => {
+      alert('이메일 주소를 복사했습니다.');
+    }).catch(() => fallbackCopy(email));
+  } else {
+    fallbackCopy(email);
+  }
+}
+function fallbackCopy(text) {
+  const input = document.createElement('textarea');
+  input.value = text;
+  document.body.appendChild(input);
+  input.select();
+  document.execCommand('copy');
+  input.remove();
+  alert('이메일 주소를 복사했습니다.');
+}
+</script>
+</body>
+</html>
