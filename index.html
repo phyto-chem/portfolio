@@ -1,4 +1,588 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="연구성과,제품이 되다">
+<title>Natural Products R&D | Portfolio</title>
 
+<style>
+:root{
+--ink:#17221e;
+--muted:#68736d;
+--green:#315b49;
+--pale:#f4f7f4;
+--line:#e5e9e6;
+--max:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+font-family:Pretendard,"Noto Sans KR",sans-serif;
+color:var(--ink);
+line-height:1.7;
+word-break:keep-all
+}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(90%,var(--max));margin:auto}
+header{
+position:sticky;top:0;z-index:5;
+background:#ffffffed;
+backdrop-filter:blur(12px);
+border-bottom:1px solid var(--line)
+}
+nav{
+height:70px;display:flex;
+align-items:center;justify-content:space-between
+}
+.brand{font-weight:800}
+.nav{display:flex;gap:26px;font-size:13px;color:var(--muted)}
+section{padding:95px 0;scroll-margin-top:70px}
+.eyebrow{
+font-size:12px;letter-spacing:2px;
+color:var(--green);font-weight:800;margin-bottom:14px
+}
+.heading{
+font-size:clamp(29px,4vw,42px);
+line-height:1.3;letter-spacing:-1.5px;margin-bottom:16px
+}
+.desc{max-width:720px;color:var(--muted)}
+.hero{
+min-height:610px;display:flex;align-items:center;
+background:radial-gradient(circle at 85% 35%,#edf3ee,transparent 34%),
+linear-gradient(120deg,#fff 55%,#f7faf7)
+}
+.hero .wrap{padding:95px 0}
+.pill{
+display:inline-block;background:#e9f0eb;color:var(--green);
+padding:7px 14px;border-radius:30px;font-size:12px;
+font-weight:800;margin-bottom:26px
+}
+.hero h1{
+font-size:clamp(44px,7vw,76px);
+line-height:1.15;letter-spacing:-3px;margin-bottom:22px
+}
+.hero h1 span{color:var(--green)}
+.hero p{max-width:650px;color:var(--muted);font-size:17px}
+.actions{display:flex;gap:12px;margin-top:32px}
+.btn{
+display:inline-block;padding:12px 22px;
+border:1px solid var(--green);border-radius:4px;
+font-weight:700;font-size:14px
+}
+.primary{background:var(--green);color:white}
+.grid4{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:16px;margin-top:42px
+}
+.skill{
+background:white;border:1px solid var(--line);
+padding:25px;min-height:190px
+}
+.soft{background:var(--pale)}
+.num{font-size:12px;color:var(--green);font-weight:800;margin-bottom:20px}
+.skill h3{font-size:18px;margin-bottom:9px}
+.skill p,.project p,.insight p{
+font-size:14px;color:var(--muted)
+}
+
+/* Project cards */
+.projects{
+display:grid;grid-template-columns:repeat(2,1fr);
+gap:24px;margin-top:42px
+}
+.card{
+border:1px solid var(--line);
+background:white;overflow:hidden;
+transition:transform .25s,box-shadow .25s
+}
+.card:hover{
+transform:translateY(-4px);
+box-shadow:0 12px 30px #17221e0c
+}
+.visual{
+height:260px;background:#f1f4f1;
+display:flex;align-items:center;justify-content:center;
+overflow:hidden;padding:12px
+}
+.visual img{width:100%;height:100%;object-fit:contain}
+.visual.cover img{object-fit:cover}
+.project{padding:27px}
+.tag{
+display:inline-block;color:var(--green);
+background:#e9f0eb;padding:4px 9px;
+font-size:11px;font-weight:800;margin-bottom:12px
+}
+.project h3{font-size:22px;margin-bottom:10px}
+.result{
+border-top:1px solid var(--line);
+margin-top:18px;padding-top:14px;
+font-size:13px;font-weight:750
+}
+
+/* Expandable project details */
+.project-details{
+border-top:1px solid var(--line);
+margin-top:18px;padding-top:14px
+}
+.project-details summary{
+cursor:pointer;list-style:none;
+color:var(--green);font-size:13px;font-weight:750
+}
+.project-details summary::-webkit-details-marker{display:none}
+.project-details summary:after{
+content:"＋";float:right;font-size:16px
+}
+.project-details[open] summary:after{content:"－"}
+.detail-content{
+padding-top:18px;
+font-size:13px;color:var(--muted)
+}
+.detail-content h4{
+font-size:14px;color:var(--ink);
+margin:14px 0 5px
+}
+.detail-content ul{padding-left:18px}
+.detail-content li{margin-bottom:4px}
+
+/* Product development process */
+.process{
+display:grid;grid-template-columns:repeat(4,1fr);
+gap:12px;margin-top:42px
+}
+.process-item{
+background:white;border:1px solid var(--line);
+padding:23px 18px;position:relative
+}
+.process-item .num{margin-bottom:12px}
+.process-item h3{font-size:17px;margin-bottom:8px}
+.process-item p{font-size:13px;color:var(--muted)}
+.process-item:not(:last-child):after{
+content:"→";position:absolute;right:-12px;top:45%;
+z-index:2;color:var(--green);
+background:var(--pale);font-size:17px;font-weight:800
+}
+
+/* Insight */
+.insight-grid{
+display:grid;grid-template-columns:repeat(2,1fr);
+gap:1px;background:var(--line);
+border:1px solid var(--line);margin-top:42px
+}
+.insight{background:white;padding:28px}
+.insight h3{font-size:18px;margin-bottom:10px}
+
+/* Achievements */
+.stats{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:16px;margin-top:38px
+}
+.stat{
+padding:24px;background:var(--pale);
+border-left:3px solid var(--green)
+}
+.stat strong{
+display:block;font-size:25px;
+color:var(--green);margin-bottom:6px
+}
+.stat p{font-size:14px;color:var(--muted)}
+.details{
+border:1px solid var(--line);
+padding:25px;margin-top:25px
+}
+.details ul{padding-left:20px;color:var(--muted);font-size:14px}
+.etc-project{
+display:grid;grid-template-columns:180px 1fr;
+gap:22px;align-items:center;margin-top:25px;
+padding:22px;border:1px solid var(--line)
+}
+.etc-project img{width:100%;height:130px;object-fit:contain}
+.etc-project h3{font-size:17px;margin-bottom:7px}
+.etc-project p{font-size:13px;color:var(--muted)}
+
+/* Contact */
+.contact{
+background:#172a22;color:white;text-align:center
+}
+.contact .desc{margin:auto;color:#c4d0c8}
+.contact .eyebrow{color:#b7d2c1}
+.contact .btn{
+background:white;color:#172a22;
+border-color:white;margin-top:25px
+}
+footer{
+background:#122019;color:#aab8af;
+text-align:center;padding:22px;font-size:12px
+}
+
+@media(max-width:800px){
+.grid4{grid-template-columns:repeat(2,1fr)}
+.projects{grid-template-columns:1fr}
+.stats{grid-template-columns:1fr}
+.process{grid-template-columns:repeat(2,1fr)}
+.process-item:after{display:none}
+.nav{gap:12px;font-size:11px}
+}
+@media(max-width:520px){
+section{padding:70px 0}
+.nav{gap:8px}
+.nav a{font-size:10px}
+.brand{font-size:12px}
+.hero h1{letter-spacing:-2px}
+.grid4,.insight-grid{grid-template-columns:1fr}
+.visual{height:220px}
+.process{grid-template-columns:1fr}
+.etc-project{grid-template-columns:1fr}
+.etc-project img{height:180px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="wrap">
+<nav>
+<a class="brand" href="#home">NATURAL PRODUCTS R&D</a>
+<div class="nav">
+<a href="#expertise">전문역량</a>
+<a href="#projects">주요성과</a>
+<a href="#process">개발역량</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+</div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="wrap">
+<span class="pill">NATURAL PRODUCTS · R&D · BUSINESS DEVELOPMENT</span>
+<h1>연구성과,<br><span>제품이 되다.</span></h1>
+<p>
+천연물 연구와 기능성 소재 개발을 바탕으로 원료의 가치와 제품화 가능성을 함께 고민합니다.
+연구개발부터 기능성 검증, 원료 표준화와 기술사업화까지
+연구성과가 산업적 가치로 이어지는 과정을 만들어 왔습니다.
+</p>
+<div class="actions">
+<a class="btn primary" href="#projects">주요 개발성과 보기</a>
+<a class="btn" href="#contact">Coffee Chat</a>
+</div>
+</div>
+</section>
+
+<!-- EXPERTISE -->
+<section class="soft" id="expertise">
+<div class="wrap">
+<div class="eyebrow">CORE EXPERTISE</div>
+<h2 class="heading">연구에서 사업화까지,<br>가치를 연결하는 전문역량</h2>
+<p class="desc">
+천연물 소재 탐색과 분석에서 기능성 검증, 원료 표준화와 제품개발에 이르는
+연구개발 경험을 갖추고 있습니다.
+</p>
+
+<div class="grid4">
+<article class="skill">
+<div class="num">01 / RESEARCH</div>
+<h3>천연물 연구</h3>
+<p>소재 탐색, 유효성분 발굴, 분리·정제 및 화합물 구조 규명</p>
+</article>
+<article class="skill">
+<div class="num">02 / EVALUATION</div>
+<h3>기능성 검증</h3>
+<p>생리활성 평가, 작용기전 연구, 전임상 및 인체적용시험 결과 해석</p>
+</article>
+<article class="skill">
+<div class="num">03 / STANDARDIZATION</div>
+<h3>원료 표준화</h3>
+<p>지표성분 설정, 분석법 개발·검증, 품질관리 기준과 원료 규격 설정</p>
+</article>
+<article class="skill">
+<div class="num">04 / R&BD</div>
+<h3>기술사업화</h3>
+<p>연구기획, 정부 R&D 사업, 기술이전 및 제품개발 연계</p>
+</article>
+</div>
+</div>
+</section>
+
+<!-- FOUR MAIN PROJECTS -->
+<section id="projects">
+<div class="wrap">
+<div class="eyebrow">SELECTED PRODUCT DEVELOPMENT</div>
+<h2 class="heading">기능성 소재 개발부터<br>제품화까지 이어진 4가지 사례</h2>
+<p class="desc">
+소재 발굴과 원료 표준화, 효능 검증 및 제품개발까지.
+각 프로젝트에서 수행한 역할과 연구성과를 중심으로 정리했습니다.
+</p>
+
+<div class="projects">
+
+<!-- 01 Blood Pressure -->
+<article class="card">
+<div class="visual">
+<img src="images/blood-pressure-rg3.png" alt="Rg3 혈압개선 작용기전 도식">
+</div>
+<div class="project">
+<span class="tag">INDIVIDUAL RECOGNITION · PRODUCT</span>
+<h3>01. 홍삼추출물 혈압 개선</h3>
+<p>
+효소전환 홍삼추출물의 기능성 원료 개발 과정에 참여하여
+Rg3 지표성분 설정과 분석법 확립, 기능성 검증 및 제품화를 연계했습니다.
+</p>
+<div class="result">
+식약처 개별인정형 원료 등록 · 제2024-33호 · 시제품 3종
+</div>
+<details class="project-details">
+<summary>개발 과정 및 주요 성과 보기</summary>
+<div class="detail-content">
+<h4>개발 배경</h4>
+<p>기존 홍삼의 기능성과 차별화되는 혈압 개선 기능성 원료 개발 및 개별인정 추진</p>
+<h4>원료 개발 및 표준화</h4>
+<ul>
+<li>효소전환 홍삼추출물의 기능성 및 성분 특성 검토</li>
+<li>Rg3 지표성분 설정 및 분석법 확립</li>
+<li>원료 품질관리와 표준화 기반 마련</li>
+</ul>
+<h4>기능성 검증 및 제품화</h4>
+<ul>
+<li>기능성 평가 및 인체적용시험 관련 업무 수행</li>
+<li>식약처 개별인정형 원료 등록 과정 참여</li>
+<li>기능성 원료의 제품 적용 및 시제품 개발 연계</li>
+</ul>
+</div>
+</details>
+</div>
+</article>
+
+<!-- 02 Dry Eye -->
+<article class="card">
+<div class="visual">
+<img src="images/dry-eye-usl-process.png" alt="우슬추출물 안구건조 개선 연구개발 과정">
+</div>
+<div class="project">
+<span class="tag">CLINICAL EVALUATION · R&BD</span>
+<h3>02. 우슬추출물 안구건조 개선</h3>
+<p>
+우슬추출물의 원료 기준규격과 기능성 근거를 검토하고,
+전임상 및 인체적용시험을 연계하여 기술사업화 가능성을 검토했습니다.
+</p>
+<div class="result">
+인체적용시험 수행 · 기술사업화 및 제품개발 전략 수립
+</div>
+<details class="project-details">
+<summary>개발 과정 및 주요 성과 보기</summary>
+<div class="detail-content">
+<h4>개발 배경</h4>
+<p>천연물 소재를 활용한 안구건조 개선 기능성 소재 개발</p>
+<h4>원료 개발 및 검증</h4>
+<ul>
+<li>우슬추출물의 원료 특성 및 기준규격 검토</li>
+<li>기능성 작용기전 및 전임상 결과 검토</li>
+<li>인체적용시험 진행 및 시험관리</li>
+</ul>
+<h4>임상 결과 해석 및 사업화</h4>
+<ul>
+<li>OSDI, TBUT 등 평가변수와 측정 특성 검토</li>
+<li>시험 결과의 종합적 해석 및 후속 연구 방향 검토</li>
+<li>기술이전 이후 사업화 및 제품개발 전략 연계</li>
+</ul>
+</div>
+</details>
+</div>
+</article>
+
+<!-- 03 Oral Health -->
+<article class="card">
+<div class="visual">
+<img src="images/oral-health-mechanism.png" alt="홍삼추출물 치아건강 기능성 작용기전">
+</div>
+<div class="project">
+<span class="tag">FUNCTIONAL MATERIAL · ORAL HEALTH</span>
+<h3>03. 홍삼추출물 구강건강</h3>
+<p>
+효소·미생물 복합발효 소재의 표준화와 충치 관련 효능평가를 진행하고,
+구강건강 제품 적용 가능성을 검토했습니다.
+</p>
+<div class="result">
+비임상·인체적용시험 연계 · 구강 잔류형 제형 개발
+</div>
+<details class="project-details">
+<summary>개발 과정 및 주요 성과 보기</summary>
+<div class="detail-content">
+<h4>개발 배경</h4>
+<p>홍삼 유래 소재를 활용한 충치 예방 및 구강건강 관련 기능성 연구</p>
+<h4>원료 개발 및 표준화</h4>
+<ul>
+<li>효소·미생물 복합발효 소재의 성분 특성 검토</li>
+<li>원료 표준화 및 품질관리 기준 검토</li>
+</ul>
+<h4>효능 검증 및 제품 적용</h4>
+<ul>
+<li>충치 관련 미생물 및 치아우식 평가</li>
+<li>비임상 및 인체적용시험 연계</li>
+<li>구강 잔류형 제형 개발과 제품화 가능성 검토</li>
+</ul>
+</div>
+</details>
+</div>
+</article>
+
+<!-- 04 Joint -->
+<article class="card">
+<div class="visual">
+<img src="images/joint-health-xray.png" alt="관절건강 효능평가 영상">
+</div>
+<div class="project">
+<span class="tag">FUNCTIONAL MATERIAL · EVALUATION</span>
+<h3>04. 홍삼추출물 관절건강</h3>
+<p>
+Compound K를 지표물질로 원료를 표준화하고,
+항염증 기전과 관절 구조 개선 관련 효능을 평가했습니다.
+</p>
+<div class="result">
+SCIE 논문 및 특허 성과 · 제품화 연계
+</div>
+<details class="project-details">
+<summary>개발 과정 및 주요 성과 보기</summary>
+<div class="detail-content">
+<h4>개발 배경</h4>
+<p>홍삼 유래 기능성 소재의 관절건강 관련 활용 가능성 검토</p>
+<h4>원료 개발 및 표준화</h4>
+<ul>
+<li>Compound K 지표물질 설정 및 원료 특성 검토</li>
+<li>기능성 소재의 표준화 및 품질관리</li>
+</ul>
+<h4>효능 검증 및 연구성과</h4>
+<ul>
+<li>항염증 관련 작용기전 평가</li>
+<li>관절 구조 개선 관련 효능 연구</li>
+<li>SCIE 논문 및 특허 성과와 제품화 연계</li>
+</ul>
+</div>
+</details>
+</div>
+</article>
+
+</div>
+</div>
+</section>
+
+<!-- PRODUCT DEVELOPMENT PROCESS -->
+<section class="soft" id="process">
+<div class="wrap">
+<div class="eyebrow">PRODUCT DEVELOPMENT PROCESS</div>
+<h2 class="heading">연구를 제품으로 연결하는<br>개발 프로세스</h2>
+<p class="desc">
+기능성 원료의 과학적 근거뿐 아니라 품질, 제조 적합성과 제품 적용 가능성을
+함께 검토하는 제품개발 접근 방식입니다.
+</p>
+
+<div class="process">
+<article class="process-item">
+<div class="num">STEP 01</div>
+<h3>소재 발굴</h3>
+<p>논문·특허 조사, 기능성 근거 검토 및 유효소재 탐색</p>
+</article>
+<article class="process-item">
+<div class="num">STEP 02</div>
+<h3>원료 표준화</h3>
+<p>지표성분 설정, 분석법 확립, 원료 규격 및 품질관리</p>
+</article>
+<article class="process-item">
+<div class="num">STEP 03</div>
+<h3>효능 검증</h3>
+<p>작용기전, 비임상 및 인체적용시험을 통한 기능성 검증</p>
+</article>
+<article class="process-item">
+<div class="num">STEP 04</div>
+<h3>제품화 연계</h3>
+<p>제품 적용성, 제조 여건, 품질 및 사업화 가능성 검토</p>
+</article>
+</div>
+</div>
+</section>
+
+<!-- R&BD INSIGHT -->
+<section id="insight">
+<div class="wrap">
+<div class="eyebrow">R&BD INSIGHT</div>
+<h2 class="heading">연구성과를 사업의 관점에서 바라보다</h2>
+<p class="desc">
+기능성뿐 아니라 원료 경쟁력, 검증 수준, 제품 적용성과 사업화 가능성을 함께 고려합니다.
+</p>
+
+<div class="insight-grid">
+<article class="insight">
+<h3>01. 소재 발굴과 제품 적용성</h3>
+<p>좋은 소재를 찾는 것과 실제 제품에 적용할 원료를 개발하는 것은 다릅니다. 초기부터 원료 확보, 생산성, 품질 일관성과 제품 적용성을 함께 검토해야 합니다.</p>
+</article>
+<article class="insight">
+<h3>02. 기능성 검증과 임상 결과 해석</h3>
+<p>임상 결과는 단일 지표나 전체 평균만으로 판단하기 어렵습니다. 평가변수의 특성과 측정 방법, 결과의 일관성을 종합해 후속 연구와 사업화 방향에 반영해야 합니다.</p>
+</article>
+<article class="insight">
+<h3>03. 천연물 원료 표준화</h3>
+<p>천연물은 원산지, 재배환경과 제조공정에 따라 성분 차이가 발생할 수 있습니다. 지표성분 설정과 분석법 검증은 품질과 제품 경쟁력의 기반입니다.</p>
+</article>
+<article class="insight">
+<h3>04. 기술이전과 사업화 연계</h3>
+<p>기술의 완성도뿐 아니라 기업 수요, 생산 여건과 시장 적용 가능성을 고려한 사업화 전략이 필요합니다.</p>
+</article>
+</div>
+</div>
+</section>
+
+<!-- ADDITIONAL ACHIEVEMENTS -->
+<section id="achievements" class="soft">
+<div class="wrap">
+<div class="eyebrow">ADDITIONAL ACHIEVEMENTS</div>
+<h2 class="heading">기타 연구 및 사업 성과</h2>
+<p class="desc">
+연구개발 기반 조성, 국가 R&D 사업기획과 연구조직 운영을 통해 축적한 경험입니다.
+</p>
+
+<div class="stats">
+<div class="stat">
+<strong>64억 원</strong>
+<p>천연물 물질은행 구축사업 총사업비</p>
+</div>
+<div class="stat">
+<strong>800종</strong>
+<p>천연물질 확보 및 데이터베이스 구축</p>
+</div>
+<div class="stat">
+<strong>128종</strong>
+<p>천연물 유래 화합물 확보 성과</p>
+</div>
+</div>
+
+<div class="details">
+<b>주요 수행 분야</b>
+<ul>
+<li>국가연구개발사업 기획 및 과제 수행·관리</li>
+<li>천연물 소재 발굴, 분석 및 원료 표준화</li>
+<li>근력개선·탈모 등 기술이전 및 후속 연구 연계</li>
+<li>기업부설연구소 운영 및 연구개발 조직 관리</li>
+<li>GMP·HACCP 기반 품질관리 및 제조환경 구축</li>
+</ul>
+</div>
+
+<div class="etc-project">
+<img src="images/mango-leaf-shampoo.png" alt="망고잎 추출물 탈모개선 샴푸 시제품">
+<div>
+<span class="tag">ADDITIONAL R&D</span>
+<h3>망고잎 추출물 탈모개선 소재</h3>
+<p>
+망고잎 추출물의 기능성 및 작용기전을 검토하고
+샴푸 시제품 개발과 평가를 진행한 연구개발 사례입니다.
+</p>
+</div>
+</div>
+
+</section>
 <!-- CONTACT -->
 <section class="contact" id="contact">
   <div class="wrap">
