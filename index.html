@@ -861,16 +861,14 @@ document.addEventListener('DOMContentLoaded', () => {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
-        body: JSON.stringify({
-          _subject: '[Portfolio] Coffee Chat 제안',
-          _captcha: 'false',
-          _template: 'table',
-          _url: data._url,
-          name: data.name,
-          affiliation: data.affiliation,
-          contact: data.contact,
-          message: data.message
-        })
+       body: (() => {
+         const fd = new FormData(form);
+         fd.set('_url', 'https://phyto-chem.github.io/portfolio/');
+         fd.set('_subject', '[Portfolio] Coffee Chat 제안');
+         fd.set('_captcha', 'false');
+         fd.set('_template', 'table');
+         return fd;
+       })()
       });
 
       const result = await response.json();
