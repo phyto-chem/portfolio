@@ -777,6 +777,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const EMAIL = 'gylee6409@gmail.com';
   const ENDPOINT = 'https://formsubmit.co/ajax/' + EMAIL;
+  const PORTFOLIO_URL = 'https://phyto-chem.github.io/portfolio/';
 
   const DEFAULT_MESSAGE = [
     '안녕하세요.',
@@ -855,21 +856,25 @@ document.addEventListener('DOMContentLoaded', () => {
     statusEl.textContent = '제안 내용을 전송하고 있습니다.';
 
     try {
+      // ▼▼▼ 수정된 블록 시작 ▼▼▼
       const response = await fetch(ENDPOINT, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
-       body: (() => {
-         const fd = new FormData(form);
-         fd.set('_url', 'https://phyto-chem.github.io/portfolio/');
-         fd.set('_subject', '[Portfolio] Coffee Chat 제안');
-         fd.set('_captcha', 'false');
-         fd.set('_template', 'table');
-         return fd;
-       })()
+        body: JSON.stringify({
+          _subject: '[Portfolio] Coffee Chat 제안 (/portfolio/)',
+          _captcha: 'false',
+          _template: 'table',
+          포트폴리오주소: PORTFOLIO_URL,
+          성함: data.name || '',
+          소속: data.affiliation || '',
+          연락처: data.contact || '',
+          제안내용: data.message || ''
+        })
       });
+      // ▲▲▲ 수정된 블록 끝 ▲▲▲
 
       const result = await response.json();
 
