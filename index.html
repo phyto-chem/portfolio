@@ -588,20 +588,104 @@ SCIE 논문 및 특허 성과 · 제품화 연계
 
 <!-- CONTACT -->
 <section class="contact" id="contact">
-<div class="wrap">
+  <div class="wrap">
     <div class="eyebrow">CONTACT</div>
     <h2 class="heading">연구와 사업의 가능성을 함께 이야기합니다.</h2>
     <p class="desc">
       천연물 연구개발, 기능성 소재, 원료 표준화와
       기술사업화에 관한 협업과 교류를 환영합니다.
     </p>
-
-    <a class="btn"
-       href="mailto:gylee6409@gmail.com?subject=%5BPortfolio%5D%20Coffee%20Chat%20%EC%A0%9C%EC%95%88&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%0D%0A%0D%0A%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%EB%A5%BC%20%EB%B3%B4%EA%B3%A0%20%EC%97%B0%EB%9D%BD%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%0D%0A%0D%0A%EC%84%B1%ED%95%A8%3A%0D%0A%EC%86%8C%EC%86%8D%3A%0D%0A%EC%97%B0%EB%9D%BD%EC%B2%98%3A%0D%0A%EC%A0%9C%EC%95%88%20%EB%82%B4%EC%9A%A9%3A">
+    <button class="btn" id="openCoffeeModal" type="button">
       Coffee Chat 제안하기
-    </a>
+    </button>
   </div>
 </section>
+
+<!-- COFFEE CHAT MODAL -->
+<div class="modal-backdrop" id="coffeeModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="coffeeModalTitle">
+    <div class="modal-head">
+      <h3 id="coffeeModalTitle">[Portfolio] Coffee Chat 제안</h3>
+      <button type="button" id="closeCoffeeModal" aria-label="닫기">✕</button>
+    </div>
+
+    <form id="coffeeForm">
+      <div class="modal-row"><span>수신자</span><strong>gylee6409@gmail.com</strong></div>
+      <label>성함 <input type="text" name="name" required></label>
+      <label>소속 <input type="text" name="affiliation"></label>
+      <label>연락처 <input type="text" name="contact" required></label>
+      <label>제안 내용 <textarea name="message" rows="5" required></textarea></label>
+
+      <div class="modal-actions">
+        <button type="button" id="copyMailBtn">주소 복사</button>
+        <button type="submit" class="btn">보내기</button>
+      </div>
+      <p class="modal-status" id="coffeeStatus" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+
+<style>
+  .modal-backdrop[hidden] { display: none; }
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 999;
+    display: grid; place-items: center; padding: 16px;
+    background: rgba(0, 0, 0, 0.55);
+  }
+  .modal-card {
+    width: min(560px, 100%); background: #fff; color: #111;
+    border-radius: 14px; padding: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  }
+  .modal-head, .modal-actions { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .modal-card label { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; font-size: 14px; }
+  .modal-card input, .modal-card textarea { padding: 10px; border: 1px solid #d4d4d8; border-radius: 8px; font: inherit; }
+  .modal-row { display: flex; gap: 10px; margin-top: 12px; font-size: 14px; color: #52525b; }
+  .modal-actions { justify-content: flex-end; margin-top: 16px; }
+  .modal-status { margin-top: 10px; font-size: 13px; min-height: 18px; }
+</style>
+
+<script>
+  const modal = document.getElementById('coffeeModal');
+  const openBtn = document.getElementById('openCoffeeModal');
+  const closeBtn = document.getElementById('closeCoffeeModal');
+  const form = document.getElementById('coffeeForm');
+  const statusEl = document.getElementById('coffeeStatus');
+  const copyBtn = document.getElementById('copyMailBtn');
+
+  const openModal = () => { modal.hidden = false; statusEl.textContent = ''; };
+  const closeModal = () => { modal.hidden = true; };
+
+  openBtn?.addEventListener('click', openModal);
+  closeBtn?.addEventListener('click', closeModal);
+  modal?.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+
+  copyBtn?.addEventListener('click', async () => {
+    await navigator.clipboard.writeText('gylee6409@gmail.com');
+    statusEl.textContent = '이메일 주소를 복사했습니다.';
+  });
+
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID'; // 실제 엔드포인트로 교체
+    if (ENDPOINT.includes('YOUR_FORM_ID')) {
+      statusEl.textContent = '전송 엔드포인트(Formspree/EmailJS)를 먼저 연결해 주세요.';
+      return;
+    }
+    const res = await fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(form)
+    });
+    if (res.ok) {
+      statusEl.textContent = '제안이 전송되었습니다.';
+      form.reset();
+    } else {
+      statusEl.textContent = '전송에 실패했습니다. 주소 복사 버튼을 이용해 주세요.';
+    }
+  });
+</script>
+
   
 </main>
 
